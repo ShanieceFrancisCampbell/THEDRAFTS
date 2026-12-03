@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add("js")</script>
+<title>Shaniece Francis-Campbell | The Drafts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{
+  --char:#323232; --green:#90B39B; --ink:#F1EEE7; --paper:#EDE8DE; --black:#231f20;
+  --title:'Michroma','Eurostile','Arial Black',sans-serif;
+  --body:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t0:3.4s; /* when the site reveal begins, after the intro sketch */
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--char);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+
+/* HERO */
+.hero{position:relative;min-height:92svh;display:grid;grid-template-rows:auto 1fr;background:var(--char);overflow:hidden;isolation:isolate}
+.grain{position:absolute;inset:-40%;z-index:3;pointer-events:none;opacity:.13;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 7s steps(5) infinite alternate}
+@keyframes grain{to{transform:translate(-4%,3%)}}
+
+.bar{padding:clamp(20px,4vw,44px) clamp(20px,5vw,64px) 0}
+.logo{display:block;width:clamp(120px,13vw,168px);height:auto;fill:var(--ink);animation:fade 1s var(--ease) var(--t0) both}
+
+.stage{display:grid;grid-template-columns:1fr;align-items:center;gap:clamp(28px,6vw,48px);
+  padding:clamp(28px,6vw,64px) clamp(20px,5vw,64px) clamp(40px,7vw,80px)}
+.copy{max-width:44rem}
+
+h1{margin:0;font-family:var(--title);font-weight:400;line-height:1.18;letter-spacing:.01em;font-size:6.3vw}
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em;white-space:nowrap}
+.ln>span{display:block;animation:rise 1.1s var(--ease) both}
+.ln:nth-child(1)>span{animation-delay:calc(var(--t0) + .55s)}
+.ln:nth-child(2)>span{animation-delay:calc(var(--t0) + .75s)}
+
+.sub{margin:clamp(18px,3vw,28px) 0 0;font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.5;max-width:30ch;color:var(--ink);animation:fade 1s var(--ease) calc(var(--t0) + 1.4s) both}
+
+.btn{display:inline-block;margin-top:clamp(24px,4vw,36px);padding:1rem 2.2rem;border-radius:999px;border:1.5px solid var(--green);
+  font:500 1rem/1 var(--body);letter-spacing:.02em;text-decoration:none;color:var(--char);
+  background:linear-gradient(var(--ink),var(--ink)) no-repeat left/0% 100%,var(--green);
+  transition:background-size .5s var(--ease),border-color .5s var(--ease);animation:fade 1s var(--ease) calc(var(--t0) + 1.7s) both}
+.btn:hover{background-size:100% 100%;border-color:var(--ink)}
+.btn:focus-visible,.logo-link:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+/* main image slot: swap the placeholder for an <img> when the file arrives */
+.frame{margin:0;justify-self:center;width:min(100%,400px);border-radius:6px;overflow:hidden;animation:lift-in 1.5s var(--ease) calc(var(--t0) + .15s) both}
+.frame img{display:block;width:100%;height:auto}
+
+/* INTRO: charcoal, then the marker sketch, then the site reveal */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--char);pointer-events:none;animation:reveal 1.3s var(--ease) 3.1s both}
+.intro svg{position:relative;z-index:1;width:min(72vw,520px);height:auto;fill:var(--green)}
+.draw{stroke-dasharray:1 2;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.5,0,.25,1) .5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes reveal{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes lift-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* SHOWCASE */
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,104px) clamp(20px,5vw,64px);position:relative;z-index:1}
+.work{--ring:var(--char);background:var(--paper);color:var(--black)}
+.elite{--ring:var(--ink);position:relative;overflow:hidden;isolation:isolate;background:var(--char);color:var(--ink)}
+.elite .grain{z-index:0}
+.work h2,.elite h2{margin:0 0 clamp(24px,4vw,44px);font:400 clamp(1.35rem,3.2vw,2.3rem)/1.2 var(--title);letter-spacing:.01em}
+.gallery{display:grid;gap:clamp(10px,1.6vw,18px)}
+.row{display:flex;gap:clamp(10px,1.6vw,18px)}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,18px)}
+.tile{position:relative;display:block;min-width:0;padding:0;border:0;border-radius:4px;overflow:hidden;background:#3b3b3b;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row .tile{flex:var(--ar) 1 0}
+.tile img,.tile video{display:block;width:100%;height:auto}
+.tile video{aspect-ratio:9/16;object-fit:cover}
+.tile::after{content:"";position:absolute;inset:0;background:var(--green);opacity:0;transition:opacity .45s var(--ease);pointer-events:none}
+.tile:hover::after,.tile:focus-visible::after{opacity:.26}
+.tile:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.chip{position:absolute;left:12px;bottom:12px;z-index:1;padding:.55rem 1rem;border-radius:999px;background:var(--green);color:var(--char);font:500 .9rem/1 var(--body);opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.tile:hover .chip,.tile:focus-visible .chip{opacity:1;transform:none}
+.tile.playing::after,.tile.playing:hover::after{opacity:0}
+.vt{cursor:default}
+.vt .chip{z-index:2;border:0;cursor:pointer}
+.vopen{position:absolute;inset:0;z-index:1;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.vopen:focus-visible{outline:3px solid var(--ring);outline-offset:-6px}
+.vt:has(:focus-visible)::after{opacity:.26}
+.vt:has(:focus-visible) .chip{opacity:1;transform:none}
+.chip:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.slot{flex:.8 1 0;min-width:0;aspect-ratio:4/5;border:1.5px dashed rgba(35,31,32,.3);border-radius:4px}
+@media (hover:none){.chip{opacity:1;transform:none}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh;overflow:visible}
+dialog::backdrop{background:rgba(35,31,32,.93)}
+.lbx{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.lbx img,.lbx video{display:block;max-width:92vw;max-height:80vh;border-radius:4px}
+.lbclose{padding:.6rem 1.1rem;border:1.5px solid var(--green);border-radius:999px;background:var(--green);color:var(--char);font:500 .95rem/1 var(--body);cursor:pointer}
+.lbclose:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:1000px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.vgrid{grid-template-columns:repeat(2,1fr)}.row{flex-direction:column}.row .tile,.row .slot{flex:none}.slot{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1!important;transform:none!important}}
+
+@media (min-width:900px){
+  .stage{grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px)}
+  h1{font-size:min(3.4vw,3.3rem)}
+  .frame{width:min(100%,440px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="intro" aria-hidden="true">
+  <div class="grain"></div>
+  <svg viewBox="1808 15 936 523" focusable="false">
+    <defs><mask id="m" maskUnits="userSpaceOnUse" x="1808" y="15" width="936" height="523"><path class="draw" pathLength="1" d="M1838 269 L1831 258 L1828 240 L1845 201 L1871 170 L1939 101 L1970 76 L2002 56 L2043 46 L2049 54 L2044 95 L1973 249 L1914 407 L1907 467 L1911 490 L1922 498 L1953 488 L2067 310 L2164 179 L2208 129 L2243 118 L2247 128 L2237 168 L2190 246 L2144 349 L2133 387 L2127 437 L2131 445 L2170 434 L2177 428 L2269 293 L2335 222 L2397 204 L2413 185 L2416 174 L2413 185 L2398 203 L2388 270 L2353 364 L2348 407 L2351 418 L2359 424 L2406 416 L2509 316 L2581 293 L2588 308 L2589 393 L2600 399 L2649 385 L2711 302" fill="none" stroke="#fff" stroke-width="140" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
+    <path mask="url(#m)" d="M1809.467,237.504c9.192,-19.396 61.375,-117.808 215.571,-217.954c0.683,-0.442 1.408,-0.779 2.187,-1.013c12.233,-3.675 109.492,-27.733 -1.225,175.25c0,0 -106.096,208.262 -94.308,271.133c0,-0 -0.654,23.575 11.463,-0c12.079,-23.508 176.196,-277.513 223.892,-321.833c0.283,-0.267 0.488,-0.479 0.725,-0.788c4.296,-5.529 51.667,-65.592 83.538,-66.387c0.454,-0.012 0.879,0.004 1.333,0.054c5.463,0.608 40.413,6.95 17.15,68.262c-0.108,0.283 -0.217,0.542 -0.354,0.817c-4.954,10.012 -107.925,218.279 -109.837,241.288c0,0 -9.829,29.471 -1.971,31.433c0,0 121.821,-190.579 178.796,-229.871c0,0 51.217,-51.221 97.733,-41.817c1.792,0.363 3.387,1.317 4.579,2.704c7.313,8.488 28.438,43.325 -21.492,125.125c-0.175,0.283 -0.317,0.546 -0.45,0.854c-2.858,6.496 -37.892,86.637 -39.579,113.392c-0.217,3.462 1.904,6.612 5.125,7.9c3.108,1.242 6.654,0.458 8.942,-1.988c21.387,-22.9 127.55,-135.488 159.296,-148.479c0,0 26.383,-13.879 49.621,-12.604c1.038,0.054 2,0.296 2.95,0.717c6.904,3.038 35.371,17.629 31.912,50.467l-11.787,62.871c0,0 -3.929,17.683 3.929,13.754c7.858,-3.929 41.258,-64.838 64.838,-80.554c23.575,-15.717 64.833,7.858 47.154,33.4c-17.683,25.542 -62.871,115.917 -110.025,127.704c-47.154,11.787 -62.871,1.967 -62.871,1.967c0,0 -23.525,-11.787 -11.092,-86.875c2.554,-15.421 -14.842,-26.079 -27.292,-16.629c-14.938,11.337 -32.371,26.388 -48.067,44.562c-37.096,42.95 -52.45,54.758 -91.375,70.404c-0.508,0.204 -14.967,6.275 -15.504,6.379c-8.008,1.496 -74.117,10.896 -52.421,-91.767c0.1,-0.475 0.225,-0.904 0.4,-1.354c2.762,-7.033 28.35,-72.225 45.463,-116.904c3.038,-7.929 -6.6,-14.612 -12.954,-8.979c-30.7,27.233 -81.125,74.908 -93.5,104.508c-0.113,0.271 -0.217,0.479 -0.363,0.729c-3.596,6.096 -53.767,90.671 -78.383,107.712c0,0 -72.696,72.696 -86.45,-7.858c-0.229,-1.342 6.037,-34.05 6.346,-35.375c4.183,-18.05 37.679,-155.604 103.679,-233.792c0,0 33.4,-39.296 17.683,-31.437c0,0 -133.6,157.179 -172.896,231.842c-38.563,73.263 -94.15,154.096 -125.921,158.946c-1.267,0.187 -2.512,0.033 -3.725,-0.396c-11.025,-3.863 -63.813,-29.667 -19.746,-160.3c0.046,-0.142 0.075,-0.229 0.129,-0.367c2.517,-6.517 86.833,-224.654 115.862,-278.842l7.696,-16.354c3.117,-6.625 -3.388,-13.675 -10.225,-11.062c-18.529,7.071 -49.675,28.113 -64.271,43.133l-93.146,95.087c-0.775,0.792 -1.362,1.683 -1.758,2.717c-2.296,5.971 -10.446,28.067 -11.192,42.575c-0.55,10.696 9.825,27.404 -9.825,23.083c-15.429,-3.392 -22.375,-23.504 -24.646,-31.987c-0.65,-2.421 -0.417,-4.938 0.658,-7.204Z"/>
+  </svg>
+</div>
+<header class="hero">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="bar">
+    <svg class="logo" viewBox="0 0 1347 132" role="img" aria-label="The Drafts"><path d="M130.454,0.817l0,23.917l-53.087,0l0,106.542l-24.096,0l0,-106.542l-53.271,-0l0,-23.917l130.454,0Z"/><path d="M277.658,0.817l0,130.458l-23.917,0l0,-53.267l-85.525,0l0,53.267l-23.917,0l0,-130.458l23.917,-0l0,53.271l85.525,0l0,-53.271l23.917,-0Z"/><path d="M418.708,24.733l-95.854,0l0,29.354l77.188,0l0,23.921l-77.188,0l0,29.35l95.854,0l0,23.917l-119.946,0l0,-130.458l119.946,-0l0,23.917Z"/><path d="M599.821,26.004c0,-0.725 -0.546,-1.271 -1.267,-1.271l-79.904,0c-0.725,0 -1.271,0.546 -1.271,1.271l0,80.088c0,0.721 0.546,1.267 1.271,1.267l79.904,0c0.721,0 1.267,-0.546 1.267,-1.267l0,-80.088Zm-1.267,-25.187c13.946,0 25.367,11.237 25.367,25.187l0,80.088c0,13.95 -11.421,25.183 -25.367,25.183l-105.092,0l0,-130.458l105.092,-0Z"/><path d="M749.2,62.604c0.721,0 1.267,-0.546 1.267,-1.267l0,-35.15c0,-0.725 -0.546,-1.271 -1.267,-1.271l-79.904,0c-0.725,0 -1.271,0.546 -1.271,1.271l0,35.15c0,0.721 0.546,1.267 1.271,1.267l79.904,0Zm25.367,-1.267c0,13.771 -11.412,25.183 -25.367,25.183l-7.067,0l32.433,38.596l0,6.158l-26.092,0l-37.687,-44.754l-42.763,0l0,44.754l-23.912,0l0,-130.271l105.087,-0c13.954,0 25.367,11.413 25.367,25.183l0,35.15Z"/><path d="M900.575,63.512l0,-37.508c0,-0.725 -0.546,-1.271 -1.267,-1.271l-79.904,0c-0.725,0 -1.271,0.546 -1.271,1.271l0,37.508l82.442,0Zm-1.267,-62.696c13.95,-0 25.367,11.237 25.367,25.187l0,105.271l-24.1,0l0,-43.846l-82.442,0l0,43.846l-23.912,0l0,-105.271c0,-13.95 11.233,-25.187 25.183,-25.187l79.904,0Z"/><path d="M1065.725,0.817l0,23.917l-95.85,0l0,29.354l77.187,0l0,23.921l-77.187,0l0,53.267l-24.096,0l0,-130.458l119.946,-0Z"/><path d="M1204.037,0.817l0,23.917l-53.087,0l0,106.542l-24.092,0l0,-106.542l-53.275,-0l0,-23.917l130.454,0Z"/><path d="M1347.258,35.967l-24.1,0l0,-9.963c0,-0.725 -0.546,-1.271 -1.083,-1.271l-80.092,0c-0.721,0 -1.267,0.546 -1.267,1.271l0,26.813c0,0.729 0.546,1.271 1.267,1.271l80.092,0c13.763,0 25.183,11.233 25.183,25.187l0,26.817c0,13.95 -11.421,25.183 -25.183,25.183l-80.092,0c-13.95,0 -25.183,-11.233 -25.183,-25.183l0,-9.967l23.917,0l0,9.967c0,0.721 0.546,1.267 1.267,1.267l80.092,0c0.537,0 1.083,-0.546 1.083,-1.267l0,-26.817c0,-0.729 -0.546,-1.267 -1.083,-1.267l-80.092,0c-13.95,0 -25.183,-11.233 -25.183,-25.192l0,-26.813c0,-13.95 11.233,-25.187 25.183,-25.187l80.092,0c13.763,0 25.183,11.237 25.183,25.187l0,9.963Z"/></svg>
+  </div>
+  <div class="stage">
+    <div class="copy">
+      <h1><span class="ln"><span>Shaniece</span></span><span class="ln"><span>Francis-Campbell</span></span></h1>
+      <p class="sub">Welcome to a colorful collection of my work</p>
+      <a class="btn" href="#work">Explore</a>
+    </div>
+    <figure class="frame"><img src="assets/img/portrait.jpg" width="1200" height="1800" alt="Portrait of Shaniece Francis-Campbell" fetchpriority="high"></figure>
+  </div>
+</header>
+<main>
+<section id="work" class="work"><div class="wrap"><h2 class="rv">Nobellum Enterprise</h2><div class="gallery"><div class="row"><button class="tile rv" style="--ar:1.778" data-src="assets/img/nobellum-01.jpg" data-alt="Nobellum Innovator Summit and Expo poster: “The next BIG thing is already in the room”, 14 August 2026"><img src="assets/img/nobellum-01.jpg" width="1600" height="900" alt="Nobellum Innovator Summit and Expo poster: “The next BIG thing is already in the room”, 14 August 2026" loading="lazy"><span class="chip">View</span></button><button class="tile rv" style="--ar:1.778" data-src="assets/img/nobellum-02.jpg" data-alt="Nobellum Innovator Summit and Expo graphic: “Real founders, real traction”, August 14th 2026"><img src="assets/img/nobellum-02.jpg" width="1600" height="900" alt="Nobellum Innovator Summit and Expo graphic: “Real founders, real traction”, August 14th 2026" loading="lazy"><span class="chip">View</span></button></div><div class="row"><button class="tile rv" style="--ar:1.667" data-src="assets/img/nobellum-06.jpg" data-alt="Flyer: Volunteer for the Nobellum Summit, August 14th 2026, Toronto, Ontario"><img src="assets/img/nobellum-06.jpg" width="1500" height="900" alt="Flyer: Volunteer for the Nobellum Summit, August 14th 2026, Toronto, Ontario" loading="lazy"><span class="chip">View</span></button><button class="tile rv" style="--ar:1.200" data-src="assets/img/nobellum-03.jpg" data-alt="Display ad: “Nobellum founders get in front of investors.”"><img src="assets/img/nobellum-03.jpg" width="300" height="250" alt="Display ad: “Nobellum founders get in front of investors.”" loading="lazy"><span class="chip">View</span></button></div><div class="row"><button class="tile rv" style="--ar:0.800" data-src="assets/img/nobellum-05.jpg" data-alt="BOF Catalyst poster: “Where vision meets acceleration”, info session July 23rd 2026, Cohort 4"><img src="assets/img/nobellum-05.jpg" width="1080" height="1350" alt="BOF Catalyst poster: “Where vision meets acceleration”, info session July 23rd 2026, Cohort 4" loading="lazy"><span class="chip">View</span></button><button class="tile rv" style="--ar:0.800" data-src="assets/img/nobellum-07.jpg" data-alt="BOF Catalyst Info Session 2 flyer, Thursday July 23 at 6:00PM EDT"><img src="assets/img/nobellum-07.jpg" width="1080" height="1350" alt="BOF Catalyst Info Session 2 flyer, Thursday July 23 at 6:00PM EDT" loading="lazy"><span class="chip">View</span></button><button class="tile rv" style="--ar:0.800" data-src="assets/img/nobellum-08.jpg" data-alt="Growth Stream Cohort 2026 poster: “The Global Accelerator you’ve been waiting for.”"><img src="assets/img/nobellum-08.jpg" width="1080" height="1350" alt="Growth Stream Cohort 2026 poster: “The Global Accelerator you’ve been waiting for.”" loading="lazy"><span class="chip">View</span></button></div><div class="row"><button class="tile rv" style="--ar:4.000" data-src="assets/img/nobellum-04.jpg" data-alt="Banner: The Nobellum Summit, Toronto, ON, August 14th, 2026, Get tickets"><img src="assets/img/nobellum-04.jpg" width="2000" height="500" alt="Banner: The Nobellum Summit, Toronto, ON, August 14th, 2026, Get tickets" loading="lazy"><span class="chip">View</span></button></div></div></div></section>
+<section id="elite" class="elite"><div class="grain" aria-hidden="true"></div><div class="wrap"><h2 class="rv">Elite Aesthetic Lounge</h2><div class="vgrid"><div class="tile vt rv" data-video="assets/video/elite-01.mp4" data-poster="assets/video/elite-01.jpg"><video playsinline preload="none" poster="assets/video/elite-01.jpg" src="assets/video/elite-01.mp4"></video><button class="vopen" type="button" aria-label="Open video 1 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 1 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-02.mp4" data-poster="assets/video/elite-02.jpg"><video playsinline preload="none" poster="assets/video/elite-02.jpg" src="assets/video/elite-02.mp4"></video><button class="vopen" type="button" aria-label="Open video 2 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 2 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-03.mp4" data-poster="assets/video/elite-03.jpg"><video playsinline preload="none" poster="assets/video/elite-03.jpg" src="assets/video/elite-03.mp4"></video><button class="vopen" type="button" aria-label="Open video 3 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 3 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-04.mp4" data-poster="assets/video/elite-04.jpg"><video playsinline preload="none" poster="assets/video/elite-04.jpg" src="assets/video/elite-04.mp4"></video><button class="vopen" type="button" aria-label="Open video 4 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 4 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-05.mp4" data-poster="assets/video/elite-05.jpg"><video playsinline preload="none" poster="assets/video/elite-05.jpg" src="assets/video/elite-05.mp4"></video><button class="vopen" type="button" aria-label="Open video 5 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 5 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-06.mp4" data-poster="assets/video/elite-06.jpg"><video playsinline preload="none" poster="assets/video/elite-06.jpg" src="assets/video/elite-06.mp4"></video><button class="vopen" type="button" aria-label="Open video 6 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 6 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-07.mp4" data-poster="assets/video/elite-07.jpg"><video playsinline preload="none" poster="assets/video/elite-07.jpg" src="assets/video/elite-07.mp4"></video><button class="vopen" type="button" aria-label="Open video 7 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 7 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-08.mp4" data-poster="assets/video/elite-08.jpg"><video playsinline preload="none" poster="assets/video/elite-08.jpg" src="assets/video/elite-08.mp4"></video><button class="vopen" type="button" aria-label="Open video 8 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 8 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-09.mp4" data-poster="assets/video/elite-09.jpg"><video playsinline preload="none" poster="assets/video/elite-09.jpg" src="assets/video/elite-09.mp4"></video><button class="vopen" type="button" aria-label="Open video 9 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 9 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-10.mp4" data-poster="assets/video/elite-10.jpg"><video playsinline preload="none" poster="assets/video/elite-10.jpg" src="assets/video/elite-10.mp4"></video><button class="vopen" type="button" aria-label="Open video 10 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 10 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-11.mp4" data-poster="assets/video/elite-11.jpg"><video playsinline preload="none" poster="assets/video/elite-11.jpg" src="assets/video/elite-11.mp4"></video><button class="vopen" type="button" aria-label="Open video 11 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 11 of 12">Play</button></div><div class="tile vt rv" data-video="assets/video/elite-12.mp4" data-poster="assets/video/elite-12.jpg"><video playsinline preload="none" poster="assets/video/elite-12.jpg" src="assets/video/elite-12.mp4"></video><button class="vopen" type="button" aria-label="Open video 12 of 12 on its own"></button><button class="chip" type="button" aria-label="Play video 12 of 12">Play</button></div></div></div></section>
+<section id="hair" class="work"><div class="wrap"><h2 class="rv">Being Hair Care</h2><div class="gallery"><div class="row"><div class="slot rv" aria-hidden="true"></div><div class="slot rv" aria-hidden="true"></div><div class="slot rv" aria-hidden="true"></div></div></div></div></section>
+</main>
+<dialog id="lb" aria-label="Preview"><div class="lbx"><button class="lbclose" type="button">Close</button><div id="lbBody"></div></div></dialog>
+<script>
+(()=>{
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const io=new IntersectionObserver(es=>{let i=0;es.filter(e=>e.isIntersecting).forEach(e=>{e.target.style.setProperty("--d",(i++*.14)+"s");e.target.classList.add("in");io.unobserve(e.target)})},{threshold:.15,rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const dlg=document.getElementById("lb"),body=document.getElementById("lbBody");
+document.querySelectorAll(".tile:not(.vt)").forEach(t=>t.addEventListener("click",()=>{
+  body.textContent="";
+  {const i=document.createElement("img");i.src=t.dataset.src;i.alt=t.dataset.alt;body.append(i)}
+  dlg.showModal();
+}));
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".lbclose"))dlg.close()});
+const vts=[...document.querySelectorAll(".vt")];
+vts.forEach((t,n)=>{const v=t.querySelector("video"),c=t.querySelector(".chip"),
+  set=p=>{t.classList.toggle("playing",p);c.textContent=p?"Pause":"Play";c.setAttribute("aria-label",(p?"Pause":"Play")+" video "+(n+1)+" of 12")};
+  c.addEventListener("click",()=>{if(v.paused||v.ended){vts.forEach(o=>{if(o!==t)o.querySelector("video").pause()});v.play().catch(()=>{})}else v.pause()});
+  v.addEventListener("play",()=>set(true));
+  v.addEventListener("pause",()=>set(false));
+  v.addEventListener("ended",()=>{set(false);v.load()});
+  t.querySelector(".vopen").addEventListener("click",()=>{
+    vts.forEach(o=>o.querySelector("video").pause());
+    body.textContent="";
+    const w=document.createElement("video");w.src=t.dataset.video;w.poster=t.dataset.poster;w.controls=true;w.playsInline=true;w.preload="metadata";
+    w.addEventListener("ended",()=>w.load());
+    body.append(w);dlg.showModal();
+  });
+});
+dlg.addEventListener("close",()=>{body.textContent=""});
+})();
+</script>
+</body>
+</html>
